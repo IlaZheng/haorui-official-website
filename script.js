@@ -2,14 +2,15 @@ const header = document.querySelector('.site-header');
 const toggle = document.querySelector('.menu-toggle');
 const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-const languageTargetPage = currentPage === 'product-detail.html' ? 'products.html' : currentPage;
+const languageTargetPage = currentPage;
+const languageTargetSearch = window.location.search;
 const assetPrefix = isEnglish ? '../' : '';
 
 const oldLanguageNav = document.querySelector('.language-nav');
 if (oldLanguageNav) oldLanguageNav.remove();
 const languageSwitch = document.createElement('a');
 languageSwitch.className = 'language-switch-link';
-languageSwitch.href = isEnglish ? `../${languageTargetPage}` : `en/${languageTargetPage}`;
+languageSwitch.href = isEnglish ? `../${languageTargetPage}${languageTargetSearch}` : `en/${languageTargetPage}${languageTargetSearch}`;
 languageSwitch.textContent = isEnglish ? '中文' : 'EN';
 languageSwitch.setAttribute('aria-label', isEnglish ? '切换至中文' : 'Switch to English');
 document.querySelector('.desktop-nav')?.appendChild(languageSwitch);
@@ -18,14 +19,14 @@ if (!document.querySelector('link[hreflang="zh-CN"]')) {
   const alternateZh = document.createElement('link');
   alternateZh.rel = 'alternate';
   alternateZh.hreflang = 'zh-CN';
-  alternateZh.href = isEnglish ? `../${currentPage}` : currentPage;
+  alternateZh.href = isEnglish ? `../${languageTargetPage}${languageTargetSearch}` : `${languageTargetPage}${languageTargetSearch}`;
   document.head.appendChild(alternateZh);
 }
 if (!document.querySelector('link[hreflang="en"]')) {
   const alternateEn = document.createElement('link');
   alternateEn.rel = 'alternate';
   alternateEn.hreflang = 'en';
-  alternateEn.href = isEnglish ? languageTargetPage : `en/${languageTargetPage}`;
+  alternateEn.href = isEnglish ? `${languageTargetPage}${languageTargetSearch}` : `en/${languageTargetPage}${languageTargetSearch}`;
   document.head.appendChild(alternateEn);
 }
 
