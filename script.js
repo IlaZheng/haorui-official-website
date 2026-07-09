@@ -8,12 +8,12 @@ const assetPrefix = isEnglish ? '../' : '';
 
 const oldLanguageNav = document.querySelector('.language-nav');
 if (oldLanguageNav) oldLanguageNav.remove();
-const languageSwitch = document.createElement('a');
+const languageSwitch = document.querySelector('.language-switch-link') || document.createElement('a');
 languageSwitch.className = 'language-switch-link';
 languageSwitch.href = isEnglish ? `../${languageTargetPage}${languageTargetSearch}` : `en/${languageTargetPage}${languageTargetSearch}`;
 languageSwitch.textContent = isEnglish ? '中文' : 'EN';
 languageSwitch.setAttribute('aria-label', isEnglish ? '切换至中文' : 'Switch to English');
-document.querySelector('.desktop-nav')?.appendChild(languageSwitch);
+if (!languageSwitch.isConnected) document.querySelector('.desktop-nav')?.appendChild(languageSwitch);
 languageSwitch.addEventListener('click', () => localStorage.setItem('haorui-language', isEnglish ? 'zh-CN' : 'en'));
 if (!document.querySelector('link[hreflang="zh-CN"]')) {
   const alternateZh = document.createElement('link');
@@ -233,7 +233,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal, .about-page main > section').forEach((el, index) => {
+document.querySelectorAll('.reveal, .about-page main > section, .product-detail-page main > section:not(.detail-hero)').forEach((el, index) => {
   el.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
   observer.observe(el);
 });
