@@ -103,7 +103,9 @@ const englishFooter = `
       <p>Motorcycle rearview mirrors and related parts for domestic and international sourcing.</p>
       <div class="footer-socials">
         <button type="button" data-copy-wechat-footer title="Copy WeChat ID Q458625726"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 4.2c-4.1 0-7.4 2.6-7.4 5.8 0 1.8 1 3.4 2.7 4.5l-.7 2.3 2.7-1.3c.8.2 1.7.4 2.7.4h.5a5.9 5.9 0 0 1-.4-2.1c0-3.5 3.2-6.3 7.2-6.3h.5c-1.1-2-4.1-3.3-7.8-3.3Z"/><path d="M22.1 13.8c0-2.8-2.7-5.1-6-5.1s-6 2.3-6 5.1 2.7 5.1 6 5.1c.7 0 1.4-.1 2-.3l2.2 1.1-.5-1.9c1.4-.9 2.3-2.3 2.3-4Z"/></svg><span>WECHAT</span></button>
-        <span>WHATSAPP</span><span>LINKEDIN</span><span>X</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5 20 1.1-3.3A8.8 8.8 0 0 1 3 10c0-5 4-9 9-9s9 4 9 9-4 9-9 9a9 9 0 0 1-4.1-1Z"/><path d="M9 7.8c.5 3.6 3.1 6.2 6.7 6.8l1.2-1.6-2.2-1-1 1c-1.4-.6-2.5-1.6-3.1-3l1-1.1-1-2Z"/></svg>WHATSAPP</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.2M12 17v-4c0-1.8 1.2-3 2.8-3 1.7 0 2.7 1.1 2.7 3v4M12 10v7"/></svg>LINKEDIN</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 14 16M19 4 5 20"/></svg>X</span>
       </div>
     </div>
     <div class="footer-column"><h3>Navigation</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="news.html">News</a><a href="contact.html">Contact</a></div>
