@@ -123,8 +123,8 @@ body.page-leaving{opacity:0;transform:translateY(7px);pointer-events:none}
 .product-detail-page .detail-summary{animation:detail-rise .85s .24s both}
 .product-detail-page .detail-image-placeholder{animation:detail-float 4.8s ease-in-out infinite}
 .product-detail-page .detail-main-media:after{content:"";position:absolute;z-index:1;left:-20%;right:-20%;height:1px;top:-8%;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 16px #d7ff3580;animation:detail-scan 5.5s ease-in-out infinite}
-.product-detail-page main>section:not(.detail-hero){opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.product-detail-page main>section.visible{opacity:1;transform:none}
+.product-detail-page main>section:not(.detail-hero){opacity:1;transform:none}
+.product-detail-page main>section.visible{animation:detail-section-in .8s cubic-bezier(.2,.7,.2,1) both}
 .product-detail-page .feature-grid article,.product-detail-page .document-card,.product-detail-page .detail-media-grid>div,.product-detail-page .related-grid>a{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .product-detail-page .feature-grid article:hover{transform:translateY(-5px);border-color:#d7ff354d;background:#ffffff05}
 .product-detail-page .document-card:hover,.product-detail-page .related-grid>a:hover{transform:translateY(-6px);border-color:#9db600;box-shadow:0 18px 35px #00000010}
@@ -134,11 +134,12 @@ body.page-leaving{opacity:0;transform:translateY(7px);pointer-events:none}
 .product-detail-page .detail-anchor-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:1px;background:var(--accent);transition:right .3s}
 .product-detail-page .detail-anchor-nav a:hover:after{right:0}
 @keyframes detail-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes detail-section-in{from{opacity:.25;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes detail-grid-drift{to{background-position:144px 144px}}
 @keyframes detail-float{50%{transform:translateY(-7px)}}
 @keyframes detail-scan{0%,12%{top:-8%;opacity:0}32%,70%{opacity:1}90%,100%{top:108%;opacity:0}}
 @keyframes detail-blueprint{to{background-position:80px 80px}}
-@media(prefers-reduced-motion:reduce){.product-detail-page .detail-hero:before,.product-detail-page .detail-breadcrumb,.product-detail-page .detail-gallery,.product-detail-page .detail-summary,.product-detail-page .detail-image-placeholder,.product-detail-page .detail-main-media:after,.product-detail-page .dimension-canvas:before{animation:none}.product-detail-page main>section:not(.detail-hero){opacity:1;transform:none;transition:none}.product-detail-page .feature-grid article:hover,.product-detail-page .document-card:hover,.product-detail-page .detail-media-grid>div:hover,.product-detail-page .related-grid>a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.product-detail-page .detail-hero:before,.product-detail-page .detail-breadcrumb,.product-detail-page .detail-gallery,.product-detail-page .detail-summary,.product-detail-page .detail-image-placeholder,.product-detail-page .detail-main-media:after,.product-detail-page .dimension-canvas:before,.product-detail-page main>section.visible{animation:none}.product-detail-page main>section:not(.detail-hero){opacity:1;transform:none}.product-detail-page .feature-grid article:hover,.product-detail-page .document-card:hover,.product-detail-page .detail-media-grid>div:hover,.product-detail-page .related-grid>a:hover{transform:none}}
 
 /* About page — precise, restrained motion system */
 .about-page{--pointer-x:50vw;--pointer-y:50vh}.about-page .inner-hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#151917,#202521)}.about-page .inner-hero>*{position:relative;z-index:2}.about-page .inner-hero:before{content:"";position:absolute;z-index:0;inset:-60%;background-image:linear-gradient(#d7ff350d 1px,transparent 1px),linear-gradient(90deg,#d7ff350d 1px,transparent 1px);background-size:58px 58px;transform:perspective(500px) rotateX(58deg) translateY(-12%);animation:grid-drift 16s linear infinite}.about-page .inner-hero:after{content:"";position:absolute;z-index:1;width:420px;height:420px;border:1px solid #d7ff3522;border-radius:50%;right:8vw;top:-210px;box-shadow:0 0 0 70px #d7ff3508,0 0 0 140px #d7ff3505;animation:orbit-breathe 5s ease-in-out infinite}.about-page .inner-hero h1{background:linear-gradient(100deg,#fff 20%,#d7ff35 55%,#fff 90%);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:title-sheen 7s linear infinite}
